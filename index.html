@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Consultas — Educación Continua ITLA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            itla: {
+              dark: '#003366',
+              DEFAULT: '#00478F',
+              light: '#0066CC',
+              accent: '#D32F2F'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tab-btn.active {
+      background-color: #00478F;
+      color: #ffffff;
+      border-color: #00478F;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-itla text-white font-bold flex items-center justify-center text-sm tracking-tight shrink-0">
+          ITLA
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-itla-dark leading-tight">Guía de Consultas</h1>
+          <p class="text-xs text-slate-500">Educación Continua y Permanente</p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="relative w-full sm:w-80">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar guías, ORBI, Teams, pagos..."
+          class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-itla-light focus:border-transparent"
+        />
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto">
+      <button data-filter="all" class="tab-btn active whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-slate-300 text-slate-700 hover:border-itla transition">
+        Todo
+      </button>
+      <button data-filter="enlaces" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-slate-300 text-slate-700 hover:border-itla transition">
+        Enlaces Útiles
+      </button>
+      <button data-filter="estudiantes" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-slate-300 text-slate-700 hover:border-itla transition">
+        Estudiantes
+      </button>
+      <button data-filter="docentes" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-slate-300 text-slate-700 hover:border-itla transition">
+        Docentes
+      </button>
+      <button data-filter="faqs" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-slate-300 text-slate-700 hover:border-itla transition">
+        Preguntas Frecuentes
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full space-y-10">
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-r from-itla-dark to-itla-light text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2">Centro de Guías, Tutoriales y Enlaces</h2>
+      <p class="text-blue-100 text-sm sm:text-base max-w-2xl">
+        Todo el material de apoyo para <strong>estudiantes</strong> y <strong>docentes</strong> en un solo lugar: accesos rápidos a plataformas, pasos en ORBI, videos tutoriales y respuestas a las consultas más frecuentes.
+      </p>
+    </section>
+
+    <!-- No results message -->
+    <div id="noResults" class="hidden text-center py-12 bg-white rounded-xl border border-slate-200">
+      <p class="text-slate-600 font-medium">No se encontraron resultados para tu búsqueda.</p>
+      <button id="clearSearch" class="mt-3 text-sm text-itla-light hover:underline">Limpiar búsqueda</button>
+    </div>
+
+    <!-- Accesos Directos -->
+    <section data-section="enlaces" class="content-section space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-itla-dark">Accesos Directos a Plataformas</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="https://orbi.edu.do/orbi/" target="_blank" rel="noopener" class="searchable-card group bg-white p-5 rounded-xl border border-slate-200 hover:border-itla-light hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-itla mb-3">Sistema Académico</span>
+            <h4 class="font-bold text-slate-900 group-hover:text-itla-light">Portal ORBI</h4>
+            <p class="text-xs text-slate-500 mt-1">Planificación, pase de lista, calificaciones y solicitudes de revisión.</p>
+          </div>
+          <span class="text-xs font-medium text-itla-light mt-4 inline-flex items-center gap-1">Abrir portal &rarr;</span>
+        </a>
+
+        <a href="https://educapermanente.itla.edu.do/login/index.php" target="_blank" rel="noopener" class="searchable-card group bg-white p-5 rounded-xl border border-slate-200 hover:border-itla-light hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-itla mb-3">Moodle</span>
+            <h4 class="font-bold text-slate-900 group-hover:text-itla-light">Aula Virtual</h4>
+            <p class="text-xs text-slate-500 mt-1">Acceso a cursos, materiales, actividades y enlaces de Teams/WhatsApp.</p>
+          </div>
+          <span class="text-xs font-medium text-itla-light mt-4 inline-flex items-center gap-1">Entrar al aula &rarr;</span>
+        </a>
+
+        <a href="https://certificados.itla.edu.do/certificate/certificate-inquiry-public" target="_blank" rel="noopener" class="searchable-card group bg-white p-5 rounded-xl border border-slate-200 hover:border-itla-light hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 mb-3">Certificaciones</span>
+            <h4 class="font-bold text-slate-900 group-hover:text-itla-light">Consulta de Certificados</h4>
+            <p class="text-xs text-slate-500 mt-1">Verifica y descarga tus certificados digitales emitidos por ITLA.</p>
+          </div>
+          <span class="text-xs font-medium text-itla-light mt-4 inline-flex items-center gap-1">Consultar &rarr;</span>
+        </a>
+
+        <a href="https://continua.itla.edu.do/consultar-solicitudes" target="_blank" rel="noopener" class="searchable-card group bg-white p-5 rounded-xl border border-slate-200 hover:border-itla-light hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 mb-3">Pagos y Becas</span>
+            <h4 class="font-bold text-slate-900 group-hover:text-itla-light">Solicitudes y Pagos</h4>
+            <p class="text-xs text-slate-500 mt-1">Ingresa tu cédula para revisar el estado de tu solicitud o realizar pagos.</p>
+          </div>
+          <span class="text-xs font-medium text-itla-light mt-4 inline-flex items-center gap-1">Revisar estado &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Sección Estudiantes -->
+    <section data-section="estudiantes" class="content-section space-y-4">
+      <h3 class="text-lg font-bold text-itla-dark">Guías para Estudiantes</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-900">1. Consultar cursos aprobados y calificaciones (ORBI)</h4>
+            <span class="text-xs bg-blue-50 text-itla px-2 py-0.5 rounded font-medium shrink-0">Guía</span>
+          </div>
+          <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
+            <li>Ingresa a <a href="https://orbi.edu.do/orbi/" target="_blank" rel="noopener" class="text-itla-light hover:underline">orbi.edu.do/orbi</a>.</li>
+            <li>En <strong>Ubicación</strong>, selecciona <strong>La Caleta, Boca Chica</strong> (no cambiar si eres de S.P.M.).</li>
+            <li>Inicia sesión: <strong>Usuario</strong> = tu cédula sin guiones; <strong>Contraseña</strong> = del 1 al 6 (o tu misma cédula).</li>
+            <li>Desplázate al final del aviso inicial y pulsa <strong>Aceptar</strong>.</li>
+            <li>Ve a <strong>Mi Menú &rarr; Educación Permanente &rarr; Cursos Aprobados</strong>.</li>
+          </ol>
+        </article>
+
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-900">2. Solicitar revisión de calificación en ORBI</h4>
+            <span class="text-xs bg-amber-50 text-amber-800 px-2 py-0.5 rounded font-medium shrink-0">Video / Pasos</span>
+          </div>
+          <p class="text-xs text-slate-600">Solo para estudiantes que consideren que su nota final publicada no corresponde a su desempeño académico.</p>
+          <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
+            <li>Inicia sesión en <a href="https://orbi.edu.do/orbi/" target="_blank" rel="noopener" class="text-itla-light hover:underline">ORBI</a>.</li>
+            <li>Ve a <strong>Mi Menú &rarr; Solicitud &rarr; Revisión Calificación</strong>.</li>
+            <li>Haz clic en el botón <strong>+</strong> (Agregar).</li>
+            <li>Completa <strong>Comentario</strong>, <strong>Razón</strong> y selecciona el <strong>Grupo</strong>.</li>
+            <li>Presiona <strong>Salvar</strong> para enviar la solicitud.</li>
+          </ol>
+        </article>
+
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+          <h4 class="font-bold text-slate-900">3. Realizar pagos pendientes</h4>
+          <p class="text-sm text-slate-700">
+            Usa el enlace incluido en tu <strong>carta de beca</strong> o entra directamente a
+            <a href="https://continua.itla.edu.do/consultar-solicitudes" target="_blank" rel="noopener" class="text-itla-light hover:underline">Consultar Solicitudes</a>,
+            coloca tu cédula y aparecerá el botón de <strong>Pago</strong> si tienes algún saldo pendiente.
+          </p>
+        </article>
+
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+          <h4 class="font-bold text-slate-900">4. Descargar certificados</h4>
+          <p class="text-sm text-slate-700">
+            Cuando tu curso finalice y se emita la certificación, puedes consultarla y descargarla desde el
+            <a href="https://certificados.itla.edu.do/certificate/certificate-inquiry-public" target="_blank" rel="noopener" class="text-itla-light hover:underline">Portal Público de Certificados</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección Docentes -->
+    <section data-section="docentes" class="content-section space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h3 class="text-lg font-bold text-itla-dark">Guías para Docentes</h3>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-itla-accent bg-red-50 border border-red-200 px-3 py-1 rounded-full">
+          &#9888; Plazo máximo para publicar calificaciones: 72 horas tras finalizar la clase
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-2.5">
+          <span class="text-xs font-bold text-itla uppercase tracking-wide">Paso 1 en ORBI</span>
+          <h4 class="font-bold text-slate-900">Subir Programa y Planificación</h4>
+          <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+            <li>Menú &rarr; <strong>Académico</strong></li>
+            <li><strong>Planificación Clase</strong></li>
+            <li>Botón <strong>+ Agregar</strong></li>
+            <li>Selecciona el <strong>Grupo</strong></li>
+            <li>Sube primero el <strong>Programa</strong></li>
+            <li>Luego <strong>Subir Planificación</strong></li>
+          </ol>
+        </article>
+
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-2.5">
+          <span class="text-xs font-bold text-itla uppercase tracking-wide">Paso 2 en ORBI</span>
+          <h4 class="font-bold text-slate-900">Pasar Lista (Asistencia)</h4>
+          <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+            <li>Menú &rarr; <strong>Gestión Docencia</strong></li>
+            <li><strong>Grupo por Docente</strong></li>
+            <li>Selecciona <strong>Editar</strong></li>
+            <li>Marca las casillas de asistencia</li>
+            <li>Presiona el botón <strong>Enviar</strong></li>
+          </ol>
+        </article>
+
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-2.5">
+          <span class="text-xs font-bold text-itla uppercase tracking-wide">Paso 3 en ORBI</span>
+          <h4 class="font-bold text-slate-900">Publicar Calificaciones</h4>
+          <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+            <li>Menú &rarr; <strong>Gestión Docencia</strong></li>
+            <li><strong>Registrar Calificación</strong></li>
+            <li>Selecciona el grupo y pulsa <strong>Salvar</strong></li>
+            <li>Digita las calificaciones finales</li>
+            <li>Presiona <strong>Salvar</strong> y notifica al grupo</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- Enlaces Teams / WhatsApp + Videos -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+          <h4 class="font-bold text-slate-900">Enlaces de Microsoft Teams y WhatsApp en Aula Virtual</h4>
+          <p class="text-sm text-slate-700">
+            El docente debe programar sus sesiones recurrentes desde el <strong>calendario de Microsoft Teams</strong> y añadir ese enlace como recurso dentro del <strong>Aula Virtual (Moodle)</strong>, junto con el enlace del grupo de WhatsApp de la sección.
+          </p>
+        </article>
+
+        <article class="searchable-card bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+          <h4 class="font-bold text-slate-900">Videos Tutoriales de Apoyo (compartidos en el grupo)</h4>
+          <ul class="text-sm space-y-1.5">
+            <li><a href="https://youtu.be/hWqIw17ZIyY" target="_blank" rel="noopener" class="text-itla-light hover:underline">&#9654; Tutorial de uso de plataforma (YouTube)</a></li>
+            <li><a href="https://youtube.com/shorts/BvGDdH_jP0o" target="_blank" rel="noopener" class="text-itla-light hover:underline">&#9654; Short informativo de apoyo (YouTube)</a></li>
+            <li><a href="https://youtu.be/wwnAXZJjIes" target="_blank" rel="noopener" class="text-itla-light hover:underline">&#9654; Video tutorial adicional #1 (YouTube)</a></li>
+            <li><a href="https://youtu.be/qiJednoZFd8" target="_blank" rel="noopener" class="text-itla-light hover:underline">&#9654; Video tutorial adicional #2 (YouTube)</a></li>
+            <li><a href="https://youtu.be/JIc_eCZ2kOM" target="_blank" rel="noopener" class="text-itla-light hover:underline">&#9654; Video tutorial adicional #3 (YouTube)</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección FAQs -->
+    <section data-section="faqs" class="content-section space-y-4">
+      <h3 class="text-lg font-bold text-itla-dark">Preguntas Frecuentes (FAQ)</h3>
+      <div class="space-y-2.5">
+
+        <details class="searchable-card bg-white rounded-xl border border-slate-200 p-4 group">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer list-none">
+            <span>¿Cuál es el usuario y contraseña de ORBI para estudiantes?</span>
+            <svg class="chevron w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600">
+            El usuario es la <strong>cédula sin guiones</strong>. La contraseña inicial suele ser <strong>123456</strong> (del 1 al 6) o la misma cédula, según el registro. En ubicación selecciona <em>La Caleta, Boca Chica</em>.
+          </p>
+        </details>
+
+        <details class="searchable-card bg-white rounded-xl border border-slate-200 p-4 group">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer list-none">
+            <span>¿Qué hago si al estudiante no le aparece la opción de revisión de calificación?</span>
+            <svg class="chevron w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600">
+            Verifica que el docente ya haya publicado oficialmente la calificación en ORBI y que el plazo de solicitud de revisión siga abierto. Si el problema persiste, el estudiante debe notificarlo a su docente.
+          </p>
+        </details>
+
+        <details class="searchable-card bg-white rounded-xl border border-slate-200 p-4 group">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer list-none">
+            <span>¿Cuál es el enlace para que los estudiantes entren al aula virtual?</span>
+            <svg class="chevron w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600">
+            <a href="https://educapermanente.itla.edu.do/login/index.php" target="_blank" rel="noopener" class="text-itla-light hover:underline">https://educapermanente.itla.edu.do/login/index.php</a>
+          </p>
+        </details>
+
+        <details class="searchable-card bg-white rounded-xl border border-slate-200 p-4 group">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer list-none">
+            <span>¿Quién enlaza el curso con Microsoft Teams?</span>
+            <svg class="chevron w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600">
+            El docente debe entrar al calendario de Microsoft Teams, programar sus sesiones y añadir ese enlace como un recurso dentro del aula virtual.
+          </p>
+        </details>
+
+        <details class="searchable-card bg-white rounded-xl border border-slate-200 p-4 group">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer list-none">
+            <span>¿Cuánto tiempo tienen los docentes para publicar calificaciones finales en ORBI?</span>
+            <svg class="chevron w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600">
+            Solo se dispone de <strong>72 horas</strong> luego de haber finalizado la última clase.
+          </p>
+        </details>
+
+        <details class="searchable-card bg-white rounded-xl border border-slate-200 p-4 group">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer list-none">
+            <span>¿Dónde verifico si un estudiante tiene un pago pendiente?</span>
+            <svg class="chevron w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600">
+            En <a href="https://continua.itla.edu.do/consultar-solicitudes" target="_blank" rel="noopener" class="text-itla-light hover:underline">https://continua.itla.edu.do/consultar-solicitudes</a> colocando la cédula, o desde el enlace que llega en la carta de beca.
+          </p>
+        </details>
+
+        <details class="searchable-card bg-white rounded-xl border border-slate-200 p-4 group">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer list-none">
+            <span>¿Dónde se consultan o descargan los certificados?</span>
+            <svg class="chevron w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600">
+            En <a href="https://certificados.itla.edu.do/certificate/certificate-inquiry-public" target="_blank" rel="noopener" class="text-itla-light hover:underline">https://certificados.itla.edu.do/certificate/certificate-inquiry-public</a>.
+          </p>
+        </details>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+      <p>Guía de consulta abierta para Estudiantes y Docentes — Educación Continua ITLA.</p>
+      <p>Repositorio público en GitHub Pages. Actualiza títulos, PDFs o enlaces directamente en <code class="bg-slate-100 px-1 py-0.5 rounded">index.html</code>.</p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.content-section');
+    const noResults = document.getElementById('noResults');
+    const clearSearch = document.getElementById('clearSearch');
+
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      let totalVisibleCards = 0;
+
+      sections.forEach(section => {
+        const sectionKey = section.dataset.section;
+        const matchesTab = currentFilter === 'all' || currentFilter === sectionKey;
+
+        if (!matchesTab) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        const cards = section.querySelectorAll('.searchable-card');
+        let visibleInSection = 0;
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const match = !query || text.includes(query);
+          card.classList.toggle('hidden', !match);
+          if (match) {
+            visibleInSection++;
+            totalVisibleCards++;
+          }
+        });
+
+        section.classList.toggle('hidden', visibleInSection === 0);
+      });
+
+      noResults.classList.toggle('hidden', totalVisibleCards > 0);
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      currentFilter = 'all';
+      tabButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
